@@ -151,6 +151,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const escapeAttr = (text) => escapeHtml(text);
 
+    const oldPriceHtml = ({ price, old_price }) => old_price != null && Number(old_price) > Number(price)
+        ? `<s class="old-price">${escapeHtml(old_price)} руб.</s>`
+        : '';
+
     const navigateTo = (viewId) => {
         views.forEach(view => view.classList.add('hidden'));
         document.getElementById(viewId)?.classList.remove('hidden');
@@ -439,7 +443,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         <h3>${product.name}</h3>
                         ${descriptionHtml}
                         ${moreLink}
-                        <span class="price">${product.price} руб.</span>
+                        <div class="product-price-row">
+                            <span class="price">${escapeHtml(product.price)} руб.</span>
+                            ${oldPriceHtml(product)}
+                        </div>
                         ${priceUnitInfoHtml}
                         <div class="product-actions">${buttonHtml}</div>
                     </div>
@@ -493,7 +500,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h2 class="detail-title">${product.name}</h2>
                     ${descriptionHtml}
                     <div class="detail-price-row">
-                        <span class="detail-price">${product.price} руб.</span>
+                        <span class="detail-price">${escapeHtml(product.price)} руб.</span>
+                        ${oldPriceHtml(product)}
                         ${priceUnitInfoHtml}
                     </div>
                     <div class="detail-actions">${buttonHtml}</div>
