@@ -242,6 +242,19 @@ h2 {
     color: #3d7a41;
 }
 
+.product-price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+}
+
+.old-price {
+    color: var(--text-light-color);
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
 .product-info .price {
     font-weight: bold;
     font-size: 15px;
@@ -888,6 +901,7 @@ h2 {
 .detail-price-row {
     display: flex;
     align-items: baseline;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 16px;
 }
